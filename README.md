@@ -49,8 +49,8 @@ Actual application screens captured during local testing. Sample course records 
 ### 1. Clone the project
 
 ```powershell
-git clone https://github.com/Ashutosh-ad/Student_MAnagment_System.git
-cd Student_MAnagment_System
+git clone https://github.com/Ashutosh-ad/Student-Management-System.git
+cd Student-Management-System
 ```
 
 Run `java -version` and `mvn -version` to verify the prerequisites. Start a local MySQL server on port 3306.
