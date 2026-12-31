@@ -2,6 +2,12 @@
 
 A Java Swing desktop application for managing student records, courses and course enrollments, backed by MySQL. CampusOS extends an existing student-management project with redesigned role-based dashboards, account security and enrollment workflows.
 
+## Live interactive demo
+
+[**Launch CampusOS Web Demo**](https://student-campusos-demo.netlify.app/)
+
+Explore the administrator and student workflows directly in your browser, without installing Java or MySQL. This separate HTML/CSS/JavaScript demonstration uses fictional sample data and browser-local storage. It does not connect to the Java desktop application's database or provide production authentication.
+
 ## Features
 
 | Administrator | Student |
