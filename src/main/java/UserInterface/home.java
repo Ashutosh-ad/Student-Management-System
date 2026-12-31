@@ -20,6 +20,30 @@ public class home extends javax.swing.JFrame {
      */
     public home() {
         super("home");
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowActivated(java.awt.event.WindowEvent e) {
+
+                String sql = "SELECT COUNT(*) FROM course";
+
+                try (java.sql.Connection con =
+                         new DataBaseConnector.sqlConnector().connection();
+                     java.sql.PreparedStatement ps =
+                         con.prepareStatement(sql);
+                     java.sql.ResultSet rs = ps.executeQuery()) {
+
+                    if (rs.next()) {
+                        jLCourseCount.setText(
+                            "Course Count = " + rs.getInt(1));
+                    }
+
+                } catch (Exception ex) {
+                    jLCourseCount.setText("Course Count = Unavailable");
+                    ex.printStackTrace();
+                }
+            }
+        });
         initComponents();
         
     }
@@ -194,6 +218,17 @@ public class home extends javax.swing.JFrame {
         });
         jMenuCourse.add(jMenuItemAddCourse);
 
+        javax.swing.JMenuItem manageCourses =
+            new javax.swing.JMenuItem("Manage Courses");
+
+        manageCourses.setFont(
+            new java.awt.Font("Segoe UI", 1, 18));
+
+        manageCourses.addActionListener(e ->
+            new ManageCourses().setVisible(true));
+
+        jMenuCourse.add(manageCourses);
+
         jMenuBar1.add(jMenuCourse);
 
         setJMenuBar(jMenuBar1);
@@ -295,3 +330,5 @@ public class home extends javax.swing.JFrame {
     private javax.swing.JPanel panelHome;
     // End of variables declaration//GEN-END:variables
 }
+
+

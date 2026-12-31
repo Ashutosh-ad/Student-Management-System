@@ -19,6 +19,7 @@ public class StudentProfile extends javax.swing.JFrame {
     public StudentProfile() {
         super("StudentProfile");
         initComponents();
+        jTextField_SudentId.setEditable(false);
     }
 
     /**

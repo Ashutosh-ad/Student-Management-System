@@ -267,9 +267,9 @@ public class studentRegister extends javax.swing.JFrame {
         String LastName = jTextField_LastName.getText();
         String BirthDay = jTextField_BirthDay.getText();
         String PhoneNumber = jTextField_PhoneNumber.getText();
-        String Address = jTextField_PhoneNumber.getText();
+        String Address = jTextField_Address.getText();
         String Email = jTextField_Email.getText();
-        String Password = jTextField_SudentId.getText();
+        String Password = null;
         String Sex = "Male";
         if (jRadioButton_Female.isSelected()) {
             Sex = "Female";
@@ -279,7 +279,7 @@ public class studentRegister extends javax.swing.JFrame {
 //        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-DD");
 //        String BirthDay = dateFormat.format(jTextField_BirthDay.getDate()); 
         
-        if (verifText()) {
+        if (verifText()) { Password = PasswordDialog.registrationPassword(this, StdentId); if (Password == null) return;
             
 //        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-DD");
 //        String BirthDay = dateFormat.format(jTextField_BirthDay.getDate());
@@ -364,3 +364,4 @@ public class studentRegister extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField_SudentId;
     // End of variables declaration//GEN-END:variables
 }
+

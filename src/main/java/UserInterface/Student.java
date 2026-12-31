@@ -15,7 +15,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-import sun.security.util.Password;
+
 /**
  *
  * @author Ashutosh Dwivedi
@@ -41,8 +41,8 @@ public class Student {
                 ps.setString(6, PhoneNumber);
                 ps.setString(7, Address);
                 ps.setString(8, Email);
-                ps.setString(9, Password);
-               // ps.setString(9, Password);
+                ps.setString(9, security.Passwords.hash(Password));
+               // ps.setString(9, security.Passwords.hash(Password));
                 
                 if (ps.executeUpdate() > 0) {
                     JOptionPane.showMessageDialog(null, "New StudentAdded");
@@ -60,7 +60,7 @@ public class Student {
             //JOptionPane.showMessageDialog(null, "Can't Change Student Id");
             
             try {
-                ps = con.prepareStatement("UPDATE `students` SET `FirstName`= ?, `LastName`= ?, `Sex`= ?, `BirthDay`= ?, `PhoneNumber`= ?, `Address`= ?, `Email`= ?, `Password`= ? WHERE StudentId = ?");
+                ps = con.prepareStatement("UPDATE `students` SET `FirstName`= ?, `LastName`= ?, `Sex`= ?, `BirthDay`= ?, `PhoneNumber`= ?, `Address`= ?, `Email`= ? WHERE StudentId = ?");
                 
                
                 ps.setString(1, FirstName);
@@ -70,9 +70,8 @@ public class Student {
                 ps.setString(5, PhoneNumber);
                 ps.setString(6, Address);
                 ps.setString(7, Email);
-                ps.setString(8, Password);
-                ps.setString(9, StudentId);
-               // ps.setString(9, Password);
+                ps.setString(8, StudentId);
+               // ps.setString(9, security.Passwords.hash(Password));
                 
                 if (ps.executeUpdate() > 0) {
                     JOptionPane.showMessageDialog(null, "Update Recoard in Student");
@@ -124,14 +123,14 @@ public class Student {
             
             while (rs.next()) {
                 row = new Object[8];
-                row[0] = rs.getString(1);
-                row[1] = rs.getString(2);
-                row[2] = rs.getString(3);
-                row[3] = rs.getString(4);
-                row[4] = rs.getString(5);
-                row[5] = rs.getString(6);
-                row[6] = rs.getString(7);
-                row[7] = rs.getString(8);
+                row[0] = rs.getString("StudentId");
+                row[1] = rs.getString("FirstName");
+                row[2] = rs.getString("LastName");
+                row[3] = rs.getString("Sex");
+                row[4] = rs.getString("BirthDay");
+                row[5] = rs.getString("PhoneNumber");
+                row[6] = rs.getString("Address");
+                row[7] = rs.getString("Email");
                 
                 
                 model.addRow(row);
@@ -153,4 +152,5 @@ public class Student {
     
     
   
+
 
